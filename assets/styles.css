@@ -1,0 +1,79 @@
+/* Intellecta design tokens — extracted from the Claude Artifact mockup (design-reference/) */
+
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: oklch(22% 0.03 264);
+  --ink-soft: oklch(35% 0.02 264);
+  --ink-muted: oklch(45% 0.02 264);
+  --label: oklch(55% 0.02 264);
+  --brand: oklch(32% 0.09 264);
+  --brand-hover: oklch(38% 0.1 264);
+  --brand-glow: oklch(55% 0.13 264);
+  --bg: oklch(97% 0.006 90);
+  --line: oklch(90% 0.01 90);
+  --line-soft: oklch(85% 0.01 90);
+  --panel: oklch(95% 0.008 90);
+  --error: oklch(52% 0.16 25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg) radial-gradient(oklch(32% 0.09 264 / 0.055) 1px, transparent 1px) 0 0 / 28px 28px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { color: var(--brand-hover); }
+input, textarea, select, button { font-family: inherit; }
+textarea, input, select { outline: none; }
+input:focus, textarea:focus, select:focus { border-color: var(--brand) !important; }
+::placeholder { color: oklch(72% 0.01 90); }
+
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  background: oklch(97% 0.006 90 / 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; }
+.nav-brand span { font-size: 15px; letter-spacing: 0.2em; font-weight: 500; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 11px;
+  background: var(--brand); color: var(--bg);
+  border: none; padding: 17px 30px; font-size: 15px; letter-spacing: 0.04em;
+  cursor: pointer; transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--brand-hover); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  background: none; border: 1px solid var(--line-soft); color: var(--ink-soft);
+  padding: 15px 28px; font-size: 14px; cursor: pointer;
+}
+
+.card {
+  border: 1px solid var(--line-soft); background: #fff; padding: 24px;
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--label);
+}
+.field input, .field select {
+  padding: 13px 15px; font-size: 15px; background: #fff; border: 1px solid var(--line-soft);
+  color: var(--ink);
+}
+
+.error-text { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--error); }
+
+.logo-mark svg { display: block; }

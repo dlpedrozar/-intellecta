@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: oklch(90% 0.006 90); }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</helmet>
+
+<div style="font-family: 'Zen Kaku Gothic New', sans-serif; background: oklch(90% 0.006 90); min-height: 100vh; padding: 60px 0 120px; display: flex; justify-content: center;">
+
+  <div data-screen-label="Letterhead" style="width: 816px; min-height: 1056px; background: oklch(97% 0.006 90); box-shadow: 0 2px 24px oklch(0% 0 0 / 0.08); display: flex; flex-direction: column; padding: 64px 72px;">
+
+    <!-- Header -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 28px; border-bottom: 1px solid oklch(85% 0.01 90);">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <svg width="34" height="34" viewBox="0 0 200 200">
+          <g transform="rotate(-50 100 100)">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="10" stroke-dasharray="440 63" stroke-linecap="round"/>
+            <circle cx="180" cy="100" r="15" fill="oklch(32% 0.09 264)"/>
+          </g>
+        </svg>
+        <div style="font-size: 19px; letter-spacing: 0.18em; font-weight: 500; color: oklch(22% 0.03 264);">INTELLECTA</div>
+      </div>
+      <div class="mono" style="font-size: 10px; line-height: 1.7; color: oklch(55% 0.02 264); text-align: right; letter-spacing: 0.02em;">
+        AI &amp; Automation Consultancy<br/>
+        hello@intellecta.co · intellecta.co
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div style="flex: 1; padding-top: 56px; display: flex; flex-direction: column; gap: 28px;">
+      <div class="mono" style="font-size: 11px; letter-spacing: 0.08em; color: oklch(60% 0.02 264);">12 July 2026</div>
+
+      <div style="font-size: 14px; line-height: 1.9; color: oklch(28% 0.02 264); max-width: 600px;">
+        <p style="margin: 0 0 20px;">Dear [Client name],</p>
+        <p style="margin: 0 0 20px;">[Letter body copy goes here — set in Zen Kaku Gothic New at 14px with generous 1.9 line-height, matching the calm, unhurried register of the rest of the identity.]</p>
+        <p style="margin: 0;">Sincerely,<br/>Intellecta</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid oklch(85% 0.01 90);">
+      <div class="mono" style="font-size: 9px; letter-spacing: 0.06em; color: oklch(65% 0.01 90);">1 CHOME, MARUNOUCHI, CHIYODA CITY, TOKYO</div>
+      <div class="mono" style="font-size: 9px; letter-spacing: 0.06em; color: oklch(65% 0.01 90);">PAGE 1 / 1</div>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+</body>
+</html>

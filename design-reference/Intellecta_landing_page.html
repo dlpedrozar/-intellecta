@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: oklch(97% 0.006 90) radial-gradient(oklch(32% 0.09 264 / 0.055) 1px, transparent 1px) 0 0 / 28px 28px; }
+    * { box-sizing: border-box; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: oklch(32% 0.09 264); text-decoration: none; }
+    a:hover { color: oklch(45% 0.1 264); }
+    input, textarea, select, button { font-family: inherit; }
+    textarea, input, select { outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: oklch(32% 0.09 264) !important; }
+    ::placeholder { color: oklch(72% 0.01 90); }
+    @keyframes i-pulse { 0% { transform: scale(1); opacity: 0.5; } 70% { transform: scale(2.2); opacity: 0; } 100% { opacity: 0; } }
+    @keyframes i-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes i-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+    @keyframes i-dash { to { stroke-dashoffset: -400; } }
+    @keyframes i-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
+    @keyframes i-travel { 0% { left: -4%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 104%; opacity: 0; } }
+  </style>
+</helmet>
+
+<div style="font-family: 'Zen Kaku Gothic New', sans-serif; color: oklch(22% 0.03 264); background: oklch(97% 0.006 90); min-height: 100vh;">
+
+  <!-- ============ LANDING ============ -->
+  <sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Landing">
+
+    <!-- Nav -->
+    <nav style="position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: oklch(97% 0.006 90 / 0.85); backdrop-filter: blur(8px); border-bottom: 1px solid oklch(90% 0.01 90);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="position: relative; width: 26px; height: 26px;">
+          <div style="position: absolute; inset: -8px; border-radius: 50%; background: radial-gradient(circle, oklch(55% 0.13 264 / 0.35), transparent 70%); animation: i-glow 3.6s ease-in-out infinite;"></div>
+          <svg width="26" height="26" viewBox="0 0 200 200" style="position: relative;"><g transform="rotate(-50 100 100)"><circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="11" stroke-dasharray="440 63" stroke-linecap="round"/><circle cx="180" cy="100" r="16" fill="oklch(32% 0.09 264)"/></g></svg>
+        </div>
+        <span style="font-size: 15px; letter-spacing: 0.2em; font-weight: 500;">INTELLECTA</span>
+      </div>
+      <div class="mono" style="display: flex; align-items: center; gap: 32px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;">
+        <a href="#approach">Approach</a>
+        <a href="#method">Method</a>
+        <span onClick="{{ openCta }}" style="cursor: pointer; color: oklch(32% 0.09 264);">Start</span>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section style="position: relative; max-width: 1080px; margin: 0 auto; padding: 110px 48px 90px; overflow: hidden;">
+      <svg style="position: absolute; top: -60px; right: -60px; width: 640px; height: 640px; opacity: 0.5; z-index: 0; pointer-events: none;" viewBox="0 0 640 640" fill="none">
+        <circle cx="460" cy="170" r="1.5" fill="oklch(32% 0.09 264)" opacity="0.5"/>
+        <circle cx="560" cy="330" r="1.5" fill="oklch(32% 0.09 264)" opacity="0.5"/>
+        <circle cx="330" cy="430" r="1.5" fill="oklch(32% 0.09 264)" opacity="0.5"/>
+        <path d="M120 40 C 260 40, 260 170, 460 170 S 620 260, 620 420" stroke="oklch(32% 0.09 264)" stroke-width="1.2" opacity="0.28" stroke-dasharray="6 10" style="animation: i-dash 9s linear infinite;"/>
+        <path d="M60 260 C 220 260, 220 330, 400 330 S 560 380, 620 610" stroke="oklch(32% 0.09 264)" stroke-width="1.2" opacity="0.2" stroke-dasharray="4 12" style="animation: i-dash 12s linear infinite;"/>
+        <path d="M180 620 C 250 480, 260 430, 330 430 S 470 340, 500 120" stroke="oklch(32% 0.09 264)" stroke-width="1.2" opacity="0.22" stroke-dasharray="5 11" style="animation: i-dash 10.5s linear infinite;"/>
+      </svg>
+      <div style="position: relative; z-index: 1;">
+      <div class="mono" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 28px;">静寂 AI &amp; Automation for small &amp; medium business</div>
+      <h1 style="font-size: 62px; line-height: 1.08; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 28px; max-width: 860px; text-wrap: balance;">Scale your operations without scaling your headcount.</h1>
+      <p style="font-size: 19px; line-height: 1.7; color: oklch(42% 0.02 264); max-width: 560px; margin: 0 0 44px;">Intellecta maps the repetitive work inside your business and replaces it with quiet, reliable automation, designed with the precision of Japanese industrial engineering.</p>
+      <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+        <button onClick="{{ openCta }}" style="display: inline-flex; align-items: center; gap: 11px; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); border: none; padding: 17px 30px; font-size: 15px; letter-spacing: 0.04em; cursor: pointer; transition: background 0.15s;" style-hover="background: oklch(38% 0.1 264);">
+          <svg width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5" fill="currentColor"/><path d="M8 11 V8 a4 4 0 0 1 8 0 V11" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          Start Screening Call
+        </button>
+        <span class="mono" style="font-size: 11px; letter-spacing: 0.06em; color: oklch(60% 0.02 264); text-transform: uppercase;">Password required · By invitation only</span>
+      </div>
+      </div>
+    </section>
+
+    <!-- Principle strip -->
+    <section style="position: relative; border-top: 1px solid oklch(90% 0.01 90); border-bottom: 1px solid oklch(90% 0.01 90); overflow: hidden;">
+      <div style="position: absolute; top: -1px; left: 0; width: 8px; height: 2px; border-radius: 50%; background: oklch(55% 0.13 264); box-shadow: 0 0 6px oklch(55% 0.13 264 / 0.8); animation: i-travel 5s linear infinite;"></div>
+      <div style="max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr);">
+        <div style="padding: 28px 48px; border-right: 1px solid oklch(90% 0.01 90);">
+          <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: oklch(60% 0.02 264); text-transform: uppercase;">01 Monozukuri</div>
+          <div style="font-size: 15px; margin-top: 8px; color: oklch(35% 0.02 264);">Craftsmanship in every workflow</div>
+        </div>
+        <div style="padding: 28px 48px; border-right: 1px solid oklch(90% 0.01 90);">
+          <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: oklch(60% 0.02 264); text-transform: uppercase;">02 Kaizen</div>
+          <div style="font-size: 15px; margin-top: 8px; color: oklch(35% 0.02 264);">Continuous improvement</div>
+        </div>
+        <div style="padding: 28px 48px;">
+          <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: oklch(60% 0.02 264); text-transform: uppercase;">03 Poka-yoke</div>
+          <div style="font-size: 15px; margin-top: 8px; color: oklch(35% 0.02 264);">Systems that prevent error</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" style="max-width: 1080px; margin: 0 auto; padding: 96px 48px;">
+      <div class="mono" style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 40px;">What we do</div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: oklch(90% 0.01 90); border: 1px solid oklch(90% 0.01 90);">
+        <div style="position: relative; background: oklch(97% 0.006 90); padding: 44px 36px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="position: absolute; top: 10px; left: 10px; width: 12px; height: 12px; border-top: 1.5px solid oklch(55% 0.1 264); border-left: 1.5px solid oklch(55% 0.1 264); opacity: 0.6;"></div>
+          <div style="position: absolute; bottom: 10px; right: 10px; width: 12px; height: 12px; border-bottom: 1.5px solid oklch(55% 0.1 264); border-right: 1.5px solid oklch(55% 0.1 264); opacity: 0.6;"></div>
+          <div class="mono" style="font-size: 34px; color: oklch(32% 0.09 264); font-weight: 500;">診</div>
+          <div style="font-size: 20px; font-weight: 500;">Diagnose</div>
+          <p style="font-size: 14px; line-height: 1.7; color: oklch(45% 0.02 264); margin: 0;">We shadow your operations and map every repetitive, rules-based task, the hidden cost centers no one has time to fix.</p>
+        </div>
+        <div style="position: relative; background: oklch(97% 0.006 90); padding: 44px 36px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="position: absolute; top: 10px; left: 10px; width: 12px; height: 12px; border-top: 1.5px solid oklch(55% 0.1 264); border-left: 1.5px solid oklch(55% 0.1 264); opacity: 0.6;"></div>
+          <div style="position: absolute; bottom: 10px; right: 10px; width: 12px; height: 12px; border-bottom: 1.5px solid oklch(55% 0.1 264); border-right: 1.5px solid oklch(55% 0.1 264); opacity: 0.6;"></div>
+          <div class="mono" style="font-size: 34px; color: oklch(32% 0.09 264); font-weight: 500;">組</div>
+          <div style="font-size: 20px; font-weight: 500;">Build</div>
+          <p style="font-size: 14px; line-height: 1.7; color: oklch(45% 0.02 264); margin: 0;">We assemble AI agents and automations around your existing tools, no rip-and-replace, no bloated platform migration.</p>
+        </div>
+        <div style="position: relative; background: oklch(97% 0.006 90); padding: 44px 36px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="position: absolute; top: 10px; left: 10px; width: 12px; height: 12px; border-top: 1.5px solid oklch(55% 0.1 264); border-left: 1.5px solid oklch(55% 0.1 264); opacity: 0.6;"></div>
+          <div style="position: absolute; bottom: 10px; right: 10px; width: 12px; height: 12px; border-bottom: 1.5px solid oklch(55% 0.1 264); border-right: 1.5px solid oklch(55% 0.1 264); opacity: 0.6;"></div>
+          <div class="mono" style="font-size: 34px; color: oklch(32% 0.09 264); font-weight: 500;">維</div>
+          <div style="font-size: 20px; font-weight: 500;">Sustain</div>
+          <p style="font-size: 14px; line-height: 1.7; color: oklch(45% 0.02 264); margin: 0;">We monitor, tune, and hand over documented systems your team can trust, improvement that compounds quietly over time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method / how onboarding works -->
+    <section id="method" style="position: relative; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); overflow: hidden;">
+      <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; pointer-events: none;" viewBox="0 0 1080 460" preserveAspectRatio="none" fill="none">
+        <path d="M-20 380 C 160 380, 160 300, 340 300 S 560 200, 780 200 S 980 90, 1100 90" stroke="oklch(97% 0.006 90)" stroke-width="1" opacity="0.18" stroke-dasharray="5 11" style="animation: i-dash 14s linear infinite;"/>
+        <path d="M-20 90 C 180 90, 180 170, 360 170 S 620 260, 820 260 S 960 360, 1100 400" stroke="oklch(97% 0.006 90)" stroke-width="1" opacity="0.12" stroke-dasharray="4 13" style="animation: i-dash 18s linear infinite;"/>
+        <circle cx="340" cy="300" r="2" fill="oklch(97% 0.006 90)" opacity="0.4"/>
+        <circle cx="780" cy="200" r="2" fill="oklch(97% 0.006 90)" opacity="0.4"/>
+        <circle cx="360" cy="170" r="2" fill="oklch(97% 0.006 90)" opacity="0.3"/>
+      </svg>
+      <div style="position: relative; max-width: 1080px; margin: 0 auto; padding: 96px 48px;">
+        <div class="mono" style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(75% 0.04 264); margin-bottom: 40px;">How onboarding works</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="mono" style="font-size: 13px; color: oklch(75% 0.04 264);">STEP 01</div>
+            <div style="font-size: 22px; font-weight: 500;">Intake</div>
+            <p style="font-size: 14px; line-height: 1.7; color: oklch(85% 0.02 264); margin: 0;">A two-minute form. Tell us about your business and the work that's slowing you down.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="mono" style="font-size: 13px; color: oklch(75% 0.04 264);">STEP 02</div>
+            <div style="font-size: 22px; font-weight: 500;">Screening call</div>
+            <p style="font-size: 14px; line-height: 1.7; color: oklch(85% 0.02 264); margin: 0;">A short conversation with our AI screening agent to understand fit and scope, instantly, any hour.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="mono" style="font-size: 13px; color: oklch(75% 0.04 264);">STEP 03</div>
+            <div style="font-size: 22px; font-weight: 500;">Connect &amp; Proposal</div>
+            <p style="font-size: 14px; line-height: 1.7; color: oklch(85% 0.02 264); margin: 0;">Schedule a call with one of our consultants, to go over the final details of your company and receive your proposal.</p>
+          </div>
+        </div>
+        <div style="margin-top: 56px;">
+          <button onClick="{{ openCta }}" style="display: inline-flex; align-items: center; gap: 11px; background: oklch(97% 0.006 90); color: oklch(32% 0.09 264); border: none; padding: 17px 30px; font-size: 15px; letter-spacing: 0.04em; cursor: pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5" fill="currentColor"/><path d="M8 11 V8 a4 4 0 0 1 8 0 V11" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            Start Screening Call
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="max-width: 1080px; margin: 0 auto; padding: 44px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 11px;">
+        <svg width="20" height="20" viewBox="0 0 200 200"><g transform="rotate(-50 100 100)"><circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="12" stroke-dasharray="440 63" stroke-linecap="round"/><circle cx="180" cy="100" r="17" fill="oklch(32% 0.09 264)"/></g></svg>
+        <span class="mono" style="font-size: 11px; letter-spacing: 0.06em; color: oklch(60% 0.02 264);">INTELLECTA © 2026 · TOKYO</span>
+      </div>
+      <span class="mono" onClick="{{ openArch }}" style="font-size: 11px; letter-spacing: 0.06em; color: oklch(60% 0.02 264); cursor: pointer; text-transform: uppercase;">Data architecture ↗</span>
+    </footer>
+  </div>
+  </sc-if>
+
+  <!-- ============ PASSWORD MODAL ============ -->
+  <sc-if value="{{ pwOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; inset: 0; z-index: 40; background: oklch(22% 0.03 264 / 0.4); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 24px; animation: i-fade 0.2s ease;">
+    <div style="background: oklch(97% 0.006 90); width: 420px; max-width: 100%; border: 1px solid oklch(88% 0.01 90); padding: 40px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" style="color: oklch(32% 0.09 264);"><rect x="5" y="11" width="14" height="9" rx="1.5" fill="currentColor"/><path d="M8 11 V8 a4 4 0 0 1 8 0 V11" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        <div style="font-size: 20px; font-weight: 500;">Access required</div>
+      </div>
+      <p style="font-size: 14px; line-height: 1.6; color: oklch(45% 0.02 264); margin: 0 0 24px;">Enter the invitation password provided by your Intellecta contact to begin the screening process.</p>
+      <form onSubmit="{{ submitPw }}">
+        <input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Invitation password" autoFocus="{{ true }}" style="width: 100%; padding: 14px 16px; font-size: 15px; background: #fff; border: 1px solid oklch(85% 0.01 90); color: oklch(22% 0.03 264); margin-bottom: 12px;" />
+        <sc-if value="{{ pwErr }}" hint-placeholder-val="{{ false }}">
+          <div class="mono" style="font-size: 12px; color: oklch(52% 0.16 25); margin-bottom: 12px;">Incorrect password. Please try again.</div>
+        </sc-if>
+        <div style="display: flex; gap: 12px; margin-top: 8px;">
+          <button type="submit" style="flex: 1; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); border: none; padding: 14px; font-size: 14px; letter-spacing: 0.04em; cursor: pointer;">Unlock &amp; continue</button>
+          <button type="button" onClick="{{ closePw }}" style="background: none; border: 1px solid oklch(85% 0.01 90); color: oklch(45% 0.02 264); padding: 14px 20px; font-size: 14px; cursor: pointer;">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ STAGE 1 · INTAKE FORM ============ -->
+  <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Intake Form" style="min-height: 100vh; display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; border-bottom: 1px solid oklch(90% 0.01 90);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <svg width="24" height="24" viewBox="0 0 200 200"><g transform="rotate(-50 100 100)"><circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="11" stroke-dasharray="440 63" stroke-linecap="round"/><circle cx="180" cy="100" r="16" fill="oklch(32% 0.09 264)"/></g></svg>
+        <span style="font-size: 14px; letter-spacing: 0.2em; font-weight: 500;">INTELLECTA</span>
+      </div>
+      <span class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: oklch(55% 0.02 264); text-transform: uppercase;">Stage 1 of 2 · Intake</span>
+    </div>
+
+    <div style="flex: 1; display: flex; justify-content: center; padding: 56px 24px 96px;">
+      <div style="width: 640px; max-width: 100%;">
+        <div style="height: 2px; background: oklch(90% 0.01 90); margin-bottom: 40px;"><div style="width: 50%; height: 100%; background: oklch(32% 0.09 264);"></div></div>
+        <h2 style="font-size: 32px; font-weight: 500; margin: 0 0 10px;">Tell us about your business</h2>
+        <p style="font-size: 15px; color: oklch(45% 0.02 264); margin: 0 0 40px;">This takes about two minutes and prepares your screening agent.</p>
+
+        <form onSubmit="{{ submitForm }}" style="display: flex; flex-direction: column; gap: 24px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span class="mono" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(50% 0.02 264);">Full name *</span>
+              <input value="{{ form.name }}" onInput="{{ f.name }}" placeholder="Kenji Tanaka" style="padding: 13px 15px; font-size: 15px; background: #fff; border: 1px solid oklch(85% 0.01 90);" />
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span class="mono" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(50% 0.02 264);">Company *</span>
+              <input value="{{ form.company }}" onInput="{{ f.company }}" placeholder="Acme Logistics" style="padding: 13px 15px; font-size: 15px; background: #fff; border: 1px solid oklch(85% 0.01 90);" />
+            </label>
+          </div>
+
+          <label style="display: flex; flex-direction: column; gap: 8px;">
+            <span class="mono" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(50% 0.02 264);">Work email *</span>
+            <input value="{{ form.email }}" onInput="{{ f.email }}" placeholder="kenji@acme.co" style="padding: 13px 15px; font-size: 15px; background: #fff; border: 1px solid oklch(85% 0.01 90);" />
+          </label>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span class="mono" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(50% 0.02 264);">Industry</span>
+              <select value="{{ form.industry }}" onChange="{{ f.industry }}" style="padding: 13px 15px; font-size: 15px; background: #fff; border: 1px solid oklch(85% 0.01 90); color: oklch(22% 0.03 264);">
+                <option value="">Select…</option>
+                <option value="Professional services">Professional services</option>
+                <option value="E-commerce / Retail">E-commerce / Retail</option>
+                <option value="Manufacturing / Logistics">Manufacturing / Logistics</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Finance">Finance</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span class="mono" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(50% 0.02 264);">Team size</span>
+              <select value="{{ form.teamSize }}" onChange="{{ f.teamSize }}" style="padding: 13px 15px; font-size: 15px; background: #fff; border: 1px solid oklch(85% 0.01 90); color: oklch(22% 0.03 264);">
+                <option value="">Select…</option>
+                <option value="1–10">1–10</option>
+                <option value="11–50">11–50</option>
+                <option value="51–200">51–200</option>
+                <option value="200+">200+</option>
+              </select>
+            </label>
+          </div>
+
+          <label style="display: flex; flex-direction: column; gap: 8px;">
+            <span class="mono" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(50% 0.02 264);">Biggest operational bottleneck *</span>
+            <textarea value="{{ form.bottleneck }}" onInput="{{ f.bottleneck }}" placeholder="What repetitive work eats the most time right now?" rows="3" style="padding: 13px 15px; font-size: 15px; background: #fff; border: 1px solid oklch(85% 0.01 90); resize: vertical; line-height: 1.6;"></textarea>
+          </label>
+
+          <sc-if value="{{ formInvalid }}" hint-placeholder-val="{{ false }}">
+            <div class="mono" style="font-size: 12px; color: oklch(52% 0.16 25);">Please complete the required fields marked *.</div>
+          </sc-if>
+
+          <div style="display: flex; align-items: center; gap: 20px; margin-top: 8px;">
+            <button type="submit" style="display: inline-flex; align-items: center; gap: 10px; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); border: none; padding: 16px 28px; font-size: 15px; letter-spacing: 0.04em; cursor: pointer;">Continue to screening call →</button>
+            <span onClick="{{ backToLanding }}" class="mono" style="font-size: 12px; color: oklch(55% 0.02 264); cursor: pointer;">← Back</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ STAGE 2 · SCREENING CALL ============ -->
+  <sc-if value="{{ isCall }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Screening Call" style="height: 100vh; display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; border-bottom: 1px solid oklch(90% 0.01 90);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <svg width="24" height="24" viewBox="0 0 200 200"><g transform="rotate(-50 100 100)"><circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="11" stroke-dasharray="440 63" stroke-linecap="round"/><circle cx="180" cy="100" r="16" fill="oklch(32% 0.09 264)"/></g></svg>
+        <span style="font-size: 14px; letter-spacing: 0.2em; font-weight: 500;">INTELLECTA</span>
+      </div>
+      <span class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: oklch(55% 0.02 264); text-transform: uppercase;">Stage 2 of 2 · Screening call</span>
+    </div>
+
+    <!-- Agent identity -->
+    <div style="display: flex; align-items: center; gap: 16px; padding: 22px 48px; border-bottom: 1px solid oklch(90% 0.01 90); background: oklch(95% 0.008 90);">
+      <div style="position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+        <div style="position: absolute; inset: 0; border-radius: 50%; background: oklch(32% 0.09 264 / 0.4); animation: i-pulse 2.4s ease-out infinite;"></div>
+        <div style="position: absolute; inset: 0; border-radius: 50%; background: oklch(32% 0.09 264 / 0.4); animation: i-pulse 2.4s ease-out infinite 1.2s;"></div>
+        <svg width="34" height="34" viewBox="0 0 200 200" style="position: relative;"><g transform="rotate(-50 100 100)"><circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="12" stroke-dasharray="440 63" stroke-linecap="round"/><circle cx="180" cy="100" r="17" fill="oklch(32% 0.09 264)"/></g></svg>
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 500;">{{ agentName }} · Screening Agent</div>
+        <div class="mono" style="font-size: 11px; color: oklch(55% 0.02 264); letter-spacing: 0.04em;">INTELLECTA AI · LIVE</div>
+      </div>
+    </div>
+
+    <!-- Transcript -->
+    <div ref="{{ transcriptRef }}" style="flex: 1; overflow-y: auto; padding: 32px 48px;">
+      <div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="2">
+          <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-end; max-width: 78%; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); padding: 14px 18px; font-size: 15px; line-height: 1.6; animation: i-fade 0.25s ease;">{{ m.text }}</div>
+          </sc-if>
+          <sc-if value="{{ m.isAgent }}" hint-placeholder-val="{{ true }}">
+            <div style="align-self: flex-start; max-width: 82%; background: #fff; border: 1px solid oklch(90% 0.01 90); color: oklch(25% 0.02 264); padding: 14px 18px; font-size: 15px; line-height: 1.65; animation: i-fade 0.25s ease;">{{ m.text }}</div>
+          </sc-if>
+        </sc-for>
+        <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}">
+          <div style="align-self: flex-start; background: #fff; border: 1px solid oklch(90% 0.01 90); padding: 16px 18px; display: flex; gap: 5px;">
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: oklch(45% 0.05 264); animation: i-blink 1.2s infinite 0s;"></span>
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: oklch(45% 0.05 264); animation: i-blink 1.2s infinite 0.2s;"></span>
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: oklch(45% 0.05 264); animation: i-blink 1.2s infinite 0.4s;"></span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ callErr }}" hint-placeholder-val="{{ false }}">
+          <div class="mono" style="align-self: center; font-size: 12px; color: oklch(52% 0.16 25);">{{ callErr }}</div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- Input / finish -->
+    <div style="border-top: 1px solid oklch(90% 0.01 90); padding: 20px 48px; background: oklch(97% 0.006 90);">
+      <div style="max-width: 720px; margin: 0 auto;">
+        <sc-if value="{{ callDone }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ finishCall }}" style="width: 100%; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); border: none; padding: 16px; font-size: 15px; letter-spacing: 0.04em; cursor: pointer;">Complete screening →</button>
+        </sc-if>
+        <sc-if value="{{ callActive }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 12px; align-items: flex-end;">
+            <textarea value="{{ input }}" onInput="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="Type your response…" rows="1" style="flex: 1; padding: 14px 16px; font-size: 15px; background: #fff; border: 1px solid oklch(85% 0.01 90); resize: none; line-height: 1.5; max-height: 120px;"></textarea>
+            <button onClick="{{ sendMessage }}" style="background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); border: none; padding: 15px 24px; font-size: 15px; cursor: pointer; white-space: nowrap;">Send</button>
+          </div>
+          <div class="mono" style="font-size: 10px; color: oklch(65% 0.01 90); margin-top: 8px; letter-spacing: 0.04em;">ENTER TO SEND · SHIFT+ENTER FOR NEW LINE</div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ DONE ============ -->
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Complete" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px; text-align: center;">
+    <div style="width: 64px; height: 64px; border: 2px solid oklch(32% 0.09 264); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 32px;">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 L10 17.5 L19 7" stroke="oklch(32% 0.09 264)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="mono" style="font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 16px;">Screening complete</div>
+    <h2 style="font-size: 38px; font-weight: 500; margin: 0 0 18px; max-width: 620px; text-wrap: balance;">Thank you, {{ firstName }}.</h2>
+    <p style="font-size: 17px; line-height: 1.7; color: oklch(45% 0.02 264); max-width: 480px; margin: 0 0 40px;">Your screening is saved. An Intellecta consultant will review the conversation and send a tailored automation pilot plan to <strong style="color: oklch(30% 0.03 264);">{{ form.email }}</strong> within two business days.</p>
+    <div style="display: flex; gap: 16px;">
+      <button onClick="{{ backToLanding }}" style="background: none; border: 1px solid oklch(85% 0.01 90); color: oklch(35% 0.02 264); padding: 15px 28px; font-size: 14px; cursor: pointer;">Back to home</button>
+      <span onClick="{{ openArch }}" class="mono" style="align-self: center; font-size: 11px; letter-spacing: 0.06em; color: oklch(60% 0.02 264); cursor: pointer; text-transform: uppercase;">View data record ↗</span>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ ARCHITECTURE MODAL ============ -->
+  <sc-if value="{{ archOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeArch }}" style="position: fixed; inset: 0; z-index: 50; background: oklch(22% 0.03 264 / 0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 24px; animation: i-fade 0.2s ease;">
+    <div onClick="{{ stop }}" style="background: oklch(97% 0.006 90); width: 620px; max-width: 100%; max-height: 86vh; overflow-y: auto; border: 1px solid oklch(88% 0.01 90); padding: 40px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <div style="font-size: 21px; font-weight: 500;">Data architecture</div>
+        <span onClick="{{ closeArch }}" style="cursor: pointer; font-size: 20px; color: oklch(55% 0.02 264);">✕</span>
+      </div>
+      <p style="font-size: 14px; line-height: 1.6; color: oklch(45% 0.02 264); margin: 0 0 28px;">This prototype persists to a mock data layer that mirrors the production Supabase schema. Three tables capture the full funnel:</p>
+
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="border: 1px solid oklch(88% 0.01 90); background: #fff;">
+          <div class="mono" style="font-size: 12px; padding: 12px 16px; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); letter-spacing: 0.06em;">leads</div>
+          <div class="mono" style="font-size: 12px; padding: 14px 16px; line-height: 1.9; color: oklch(35% 0.02 264);">id · uuid (pk)<br/>name · text<br/>company · text<br/>email · text<br/>industry · text<br/>team_size · text<br/>bottleneck · text<br/>created_at · timestamptz</div>
+        </div>
+        <div style="border: 1px solid oklch(88% 0.01 90); background: #fff;">
+          <div class="mono" style="font-size: 12px; padding: 12px 16px; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); letter-spacing: 0.06em;">screening_sessions</div>
+          <div class="mono" style="font-size: 12px; padding: 14px 16px; line-height: 1.9; color: oklch(35% 0.02 264);">id · uuid (pk)<br/>lead_id · uuid (fk → leads.id)<br/>status · text (active | complete)<br/>started_at · timestamptz<br/>completed_at · timestamptz</div>
+        </div>
+        <div style="border: 1px solid oklch(88% 0.01 90); background: #fff;">
+          <div class="mono" style="font-size: 12px; padding: 12px 16px; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); letter-spacing: 0.06em;">screening_messages</div>
+          <div class="mono" style="font-size: 12px; padding: 14px 16px; line-height: 1.9; color: oklch(35% 0.02 264);">id · uuid (pk)<br/>session_id · uuid (fk → screening_sessions.id)<br/>role · text (assistant | user)<br/>content · text<br/>created_at · timestamptz</div>
+        </div>
+      </div>
+
+      <div class="mono" style="font-size: 11px; line-height: 1.7; color: oklch(55% 0.02 264); margin-top: 24px; padding-top: 20px; border-top: 1px solid oklch(90% 0.01 90);">FLOW: form submit → insert leads → insert screening_sessions (active) → per turn insert screening_messages → on complete update session.status = complete. In production, swap the mock layer for @supabase/supabase-js and add row-level security keyed to lead_id.</div>
+
+      <sc-if value="{{ lastRecord }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 24px;">
+          <div class="mono" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 10px;">Your saved lead record</div>
+          <pre class="mono" style="font-size: 11px; line-height: 1.6; background: oklch(22% 0.03 264); color: oklch(90% 0.02 264); padding: 16px; overflow-x: auto; margin: 0;">{{ lastRecord }}</pre>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 860}, &quot;accessPassword&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;intellecta2026&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Access&quot;}, &quot;agentName&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Aoi&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Screening&quot;}}">
+class Component extends DCLogic {
+  state = {
+    stage: 'landing',
+    pwOpen: false, pw: '', pwErr: false,
+    form: { name: '', company: '', email: '', industry: '', teamSize: '', bottleneck: '' },
+    formInvalid: false,
+    msgs: [], input: '', sending: false, callDone: false, callErr: '',
+    archOpen: false,
+  };
+
+  transcriptRef = React.createRef();
+  session = null;
+  lead = null;
+
+  get password() { return this.props.accessPassword ?? 'intellecta2026'; }
+  get agentName() { return this.props.agentName ?? 'Aoi'; }
+
+  // ---- mock supabase data layer (mirrors production schema) ----
+  uuid() { return 'xxxxxxxx-xxxx-4xxx-yxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16); }); }
+  read(k) { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(e){ return []; } }
+  write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  insertLead(data) {
+    const rec = { id: this.uuid(), ...data, created_at: new Date().toISOString() };
+    const all = this.read('intellecta_leads'); all.push(rec); this.write('intellecta_leads', all);
+    return rec;
+  }
+  insertSession(leadId) {
+    const rec = { id: this.uuid(), lead_id: leadId, status: 'active', started_at: new Date().toISOString(), completed_at: null };
+    const all = this.read('intellecta_sessions'); all.push(rec); this.write('intellecta_sessions', all);
+    return rec;
+  }
+  insertMessage(sessionId, role, content) {
+    const rec = { id: this.uuid(), session_id: sessionId, role, content, created_at: new Date().toISOString() };
+    const all = this.read('intellecta_messages'); all.push(rec); this.write('intellecta_messages', all);
+  }
+  completeSession(sessionId) {
+    const all = this.read('intellecta_sessions');
+    const s = all.find(x => x.id === sessionId);
+    if (s) { s.status = 'complete'; s.completed_at = new Date().toISOString(); this.write('intellecta_sessions', all); }
+  }
+
+  // ---- password ----
+  openCta = () => this.setState({ pwOpen: true, pw: '', pwErr: false });
+  closePw = () => this.setState({ pwOpen: false });
+  onPw = (e) => this.setState({ pw: e.target.value, pwErr: false });
+  submitPw = (e) => {
+    if (e) e.preventDefault();
+    if (this.state.pw.trim().toLowerCase() === this.password.toLowerCase()) {
+      this.setState({ pwOpen: false, stage: 'form' });
+    } else { this.setState({ pwErr: true }); }
+  };
+
+  // ---- form ----
+  setField = (k) => (e) => this.setState(s => ({ form: { ...s.form, [k]: e.target.value }, formInvalid: false }));
+  backToLanding = () => this.setState({ stage: 'landing', msgs: [], callDone: false, input: '', formInvalid: false });
+
+  submitForm = (e) => {
+    if (e) e.preventDefault();
+    const f = this.state.form;
+    if (!f.name.trim() || !f.company.trim() || !f.email.trim() || !f.bottleneck.trim()) {
+      this.setState({ formInvalid: true }); return;
+    }
+    this.lead = this.insertLead({
+      name: f.name, company: f.company, email: f.email,
+      industry: f.industry, team_size: f.teamSize, bottleneck: f.bottleneck,
+    });
+    this.session = this.insertSession(this.lead.id);
+
+    const fn = f.name.trim().split(/\s+/)[0] || 'there';
+    const greeting = `Hello ${fn} — thank you for those details. I'm ${this.agentName}, Intellecta's screening agent. I've noted that ${f.company} is working through: "${f.bottleneck.trim()}". I'd like to ask a few short questions to understand the fit. To start — when this work happens today, who handles it and roughly how often does it come up?`;
+    this.insertMessage(this.session.id, 'assistant', greeting);
+    this.setState({ stage: 'call', msgs: [{ role: 'agent', text: greeting }] });
+  };
+
+  systemPrompt() {
+    const f = this.state.form;
+    return `You are ${this.agentName}, an AI screening agent for Intellecta, an AI & automation consultancy serving small and medium businesses. Your voice is calm, precise, and technical, with warm professionalism — inspired by Japanese industrial engineering discipline. You are conducting a brief qualification call.\n\nLEAD:\n- Name: ${f.name}\n- Company: ${f.company}\n- Industry: ${f.industry || 'unspecified'}\n- Team size: ${f.teamSize || 'unspecified'}\n- Stated bottleneck: ${f.bottleneck}\n\nRULES:\n- Ask exactly ONE question per message. Keep each message under 55 words.\n- Move through: current process detail, volume/frequency, tools & systems involved, who is impacted, and desired timeline or budget expectation.\n- Acknowledge the previous answer in one short clause before asking the next question.\n- After about 5 user answers, do NOT ask another question. Instead give a concise 2-3 sentence summary of what you heard, confirm a human consultant will follow up with a tailored pilot plan, thank them by first name, and then append the token [COMPLETE] on its own at the very end.\n- Never output [COMPLETE] before you have given the closing summary.`;
+  }
+
+  onInput = (e) => this.setState({ input: e.target.value });
+  onKey = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.sendMessage(); } };
+
+  sendMessage = async () => {
+    const text = this.state.input.trim();
+    if (!text || this.state.sending || this.state.callDone) return;
+    const userMsg = { role: 'user', text };
+    const nextMsgs = [...this.state.msgs, userMsg];
+    this.setState({ msgs: nextMsgs, input: '', sending: true, callErr: '' });
+    if (this.session) this.insertMessage(this.session.id, 'user', text);
+
+    try {
+      const apiMessages = nextMsgs.map(m => ({ role: m.role === 'agent' ? 'assistant' : 'user', content: m.text }));
+      const reply = await window.claude.complete({
+        system: this.systemPrompt(),
+        messages: apiMessages,
+        model: 'claude-haiku-4-5',
+        max_tokens: 500,
+      });
+      let clean = reply || '';
+      let done = false;
+      if (/\[COMPLETE\]/i.test(clean)) { done = true; clean = clean.replace(/\[COMPLETE\]/ig, '').trim(); }
+      if (this.session) {
+        this.insertMessage(this.session.id, 'assistant', clean);
+        if (done) this.completeSession(this.session.id);
+      }
+      this.setState(s => ({ msgs: [...s.msgs, { role: 'agent', text: clean }], sending: false, callDone: done }));
+    } catch (err) {
+      this.setState({ sending: false, callErr: 'Connection interrupted — please send your message again.' });
+    }
+  };
+
+  finishCall = () => this.setState({ stage: 'done' });
+
+  openArch = () => this.setState({ archOpen: true });
+  closeArch = () => this.setState({ archOpen: false });
+  stop = (e) => { if (e) e.stopPropagation(); };
+
+  componentDidUpdate(prevProps, prevState) {
+    if (this.state.stage === 'call') {
+      const el = this.transcriptRef.current;
+      if (el && (prevState.msgs.length !== this.state.msgs.length || prevState.sending !== this.state.sending)) {
+        el.scrollTop = el.scrollHeight;
+      }
+    }
+  }
+
+  renderVals() {
+    const f = this.state.form;
+    const fn = (f.name || '').trim().split(/\s+/)[0] || 'there';
+    let lastRecord = '';
+    if (this.state.archOpen && this.lead) {
+      lastRecord = JSON.stringify(this.lead, null, 2);
+    }
+    return {
+      isLanding: this.state.stage === 'landing',
+      isForm: this.state.stage === 'form',
+      isCall: this.state.stage === 'call',
+      isDone: this.state.stage === 'done',
+      pwOpen: this.state.pwOpen, pw: this.state.pw, pwErr: this.state.pwErr,
+      openCta: this.openCta, closePw: this.closePw, onPw: this.onPw, submitPw: this.submitPw,
+      form: f, formInvalid: this.state.formInvalid,
+      f: { name: this.setField('name'), company: this.setField('company'), email: this.setField('email'), industry: this.setField('industry'), teamSize: this.setField('teamSize'), bottleneck: this.setField('bottleneck') },
+      submitForm: this.submitForm, backToLanding: this.backToLanding,
+      agentName: this.agentName,
+      msgs: this.state.msgs.map(m => ({ isUser: m.role === 'user', isAgent: m.role === 'agent', text: m.text })),
+      sending: this.state.sending, callDone: this.state.callDone, callActive: !this.state.callDone,
+      callErr: this.state.callErr, input: this.state.input,
+      onInput: this.onInput, onKey: this.onKey, sendMessage: this.sendMessage, finishCall: this.finishCall,
+      transcriptRef: this.transcriptRef,
+      firstName: fn,
+      archOpen: this.state.archOpen, openArch: this.openArch, closeArch: this.closeArch, stop: this.stop,
+      lastRecord,
+    };
+  }
+}
+</script>
+</body>
+</html>

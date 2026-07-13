@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Your Audit Call — Intellecta</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="nav" style="position:static;">
+  <div class="nav-brand logo-mark">
+    <svg width="24" height="24" viewBox="0 0 200 200"><g transform="rotate(-50 100 100)"><circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="11" stroke-dasharray="440 63" stroke-linecap="round"/><circle cx="180" cy="100" r="16" fill="oklch(32% 0.09 264)"/></g></svg>
+    <span>INTELLECTA</span>
+  </div>
+</div>
+
+<div style="max-width:640px;margin:0 auto;padding:64px 24px 96px;">
+  <div class="mono" style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:oklch(55% 0.02 264);margin-bottom:16px;">Final step</div>
+  <h2 style="font-size:30px;font-weight:500;margin:0 0 12px;">Book your audit call</h2>
+  <p style="font-size:15px;color:oklch(45% 0.02 264);margin:0 0 40px;">Pick a time to review your assessment with a consultant and move into the paid audit.</p>
+
+  <div id="loading" class="mono" style="font-size:13px;color:oklch(55% 0.02 264);">Loading available times…</div>
+  <div id="load-error" class="error-text" style="display:none;">Couldn't load availability — please refresh or contact us directly.</div>
+
+  <div id="slots" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px;"></div>
+
+  <form id="confirm-form" style="display:none;flex-direction:column;gap:20px;">
+    <div class="field">
+      <label>Full name *</label>
+      <input id="contact_name" required>
+    </div>
+    <div class="field">
+      <label>Email *</label>
+      <input id="contact_email" type="email" required>
+    </div>
+    <div id="selected-slot" class="mono" style="font-size:13px;color:oklch(32% 0.09 264);"></div>
+    <button type="submit" class="btn-primary">Confirm booking →</button>
+  </form>
+
+  <div id="confirmed" style="display:none;text-align:center;padding:48px 0;">
+    <h3 style="font-size:22px;font-weight:500;margin:0 0 12px;">You're booked.</h3>
+    <p style="font-size:15px;color:oklch(45% 0.02 264);">A calendar invite is on its way to your inbox.</p>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const companyId = params.get('company_id') || '';
+  document.getElementById('contact_name').value = params.get('contact_name') || '';
+  document.getElementById('contact_email').value = params.get('contact_email') || '';
+
+  const AVAILABILITY_URL = 'https://dlpedrozar.app.n8n.cloud/webhook/booking-availability';
+  const CONFIRM_URL = 'https://dlpedrozar.app.n8n.cloud/webhook/booking-confirm';
+
+  let selectedSlot = null;
+
+  async function loadSlots() {
+    try {
+      const res = await fetch(AVAILABILITY_URL);
+      if (!res.ok) throw new Error('bad status ' + res.status);
+      const data = await res.json();
+      renderSlots(data.slots || []);
+    } catch (e) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('load-error').style.display = 'block';
+    }
+  }
+
+  function renderSlots(slots) {
+    document.getElementById('loading').style.display = 'none';
+    const container = document.getElementById('slots');
+    if (!slots.length) {
+      container.innerHTML = '<p class="mono" style="font-size:13px;color:oklch(55% 0.02 264);">No upcoming availability — please contact us directly.</p>';
+      return;
+    }
+    slots.forEach(iso => {
+      const d = new Date(iso);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'card';
+      btn.style.cssText = 'cursor:pointer;text-align:left;';
+      btn.textContent = d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      btn.addEventListener('click', () => selectSlot(iso, btn));
+      container.appendChild(btn);
+    });
+  }
+
+  function selectSlot(iso, btn) {
+    selectedSlot = iso;
+    document.querySelectorAll('#slots button').forEach(b => b.style.borderColor = 'oklch(85% 0.01 90)');
+    btn.style.borderColor = 'oklch(32% 0.09 264)';
+    document.getElementById('selected-slot').textContent = 'Selected: ' + new Date(iso).toLocaleString();
+    document.getElementById('confirm-form').style.display = 'flex';
+  }
+
+  document.getElementById('confirm-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const contact_name = document.getElementById('contact_name').value.trim();
+    const contact_email = document.getElementById('contact_email').value.trim();
+    if (!contact_name || !contact_email || !selectedSlot) return;
+
+    try {
+      const res = await fetch(CONFIRM_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ company_id: companyId, contact_name, contact_email, slot: selectedSlot })
+      });
+      if (!res.ok) throw new Error('bad status ' + res.status);
+      document.getElementById('confirm-form').style.display = 'none';
+      document.getElementById('slots').style.display = 'none';
+      document.getElementById('confirmed').style.display = 'block';
+    } catch (e) {
+      alert('Booking failed — please try another time or contact us directly.');
+    }
+  });
+
+  loadSlots();
+</script>
+
+</body>
+</html>

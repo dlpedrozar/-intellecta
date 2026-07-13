@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: oklch(97% 0.006 90); }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .card { background: #fff; border: 1px solid oklch(90% 0.01 90); }
+  </style>
+</helmet>
+
+<div style="font-family: 'Zen Kaku Gothic New', sans-serif; background: oklch(97% 0.006 90); min-height: 100vh; padding: 80px 60px 120px; color: oklch(22% 0.03 264);">
+
+  <div style="max-width: 1040px; margin: 0 auto 80px;">
+    <div class="mono" style="font-size: 12px; letter-spacing: 0.15em; color: oklch(55% 0.02 264); text-transform: uppercase; margin-bottom: 8px;">Intellecta — Visual Identity / 02</div>
+    <h1 style="font-size: 32px; font-weight: 500; margin: 0 0 14px;">Brand Style Sheet</h1>
+    <p style="font-size: 15px; line-height: 1.7; color: oklch(45% 0.02 264); max-width: 620px; margin: 0;">A quiet, precise system for an AI &amp; automation consultancy — drawing on seijaku (静寂), the Japanese principle of calm precision found in industrial design and instrumentation.</p>
+  </div>
+
+  <!-- Color -->
+  <div data-screen-label="Color" style="max-width: 1040px; margin: 0 auto 40px;">
+    <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 16px;">Color</div>
+    <div class="card" style="display: grid; grid-template-columns: repeat(4, 1fr);">
+      <div style="padding: 32px 24px; background: oklch(32% 0.09 264); color: oklch(97% 0.006 90); min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 500;">Aizome Indigo</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.75;">oklch(32% 0.09 264)</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.75;">Primary</div>
+      </div>
+      <div style="padding: 32px 24px; background: oklch(22% 0.03 264); color: oklch(97% 0.006 90); min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 500;">Sumi Ink</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.75;">oklch(22% 0.03 264)</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.75;">Text / dark</div>
+      </div>
+      <div style="padding: 32px 24px; background: oklch(97% 0.006 90); border-right: 1px solid oklch(90% 0.01 90); min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 500;">Washi Paper</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.6;">oklch(97% 0.006 90)</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.6;">Background</div>
+      </div>
+      <div style="padding: 32px 24px; background: oklch(70% 0.01 90); min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 500;">Steel Grey</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.75;">oklch(70% 0.01 90)</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.75;">Rules / captions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div data-screen-label="Typography" style="max-width: 1040px; margin: 0 auto 40px;">
+    <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 16px;">Typography</div>
+    <div class="card" style="padding: 48px 44px; display: flex; flex-direction: column; gap: 36px;">
+      <div>
+        <div style="font-size: 48px; font-weight: 500; letter-spacing: 0.01em;">Zen Kaku Gothic New</div>
+        <div class="mono" style="font-size: 12px; color: oklch(55% 0.02 264); margin-top: 8px;">Display &amp; body — weights 300 / 400 / 500 / 700. A geometric sans designed in Japan; carries the same quiet precision as the mark.</div>
+      </div>
+      <div style="height: 1px; background: oklch(90% 0.01 90);"></div>
+      <div>
+        <div class="mono" style="font-size: 32px; font-weight: 500;">JetBrains Mono</div>
+        <div class="mono" style="font-size: 12px; color: oklch(55% 0.02 264); margin-top: 8px;">Technical / labels — specs, captions, data, eyebrow labels. Used sparingly, always uppercase, wide tracking.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Symbol construction -->
+  <div data-screen-label="Symbol" style="max-width: 1040px; margin: 0 auto 40px;">
+    <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 16px;">Symbol</div>
+    <div class="card" style="padding: 48px 44px; display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center;">
+      <svg width="140" height="140" viewBox="0 0 200 200">
+        <g transform="rotate(-50 100 100)">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="10" stroke-dasharray="440 63" stroke-linecap="round"/>
+          <circle cx="180" cy="100" r="15" fill="oklch(32% 0.09 264)"/>
+        </g>
+      </svg>
+      <div style="font-size: 15px; line-height: 1.8; color: oklch(40% 0.02 264); max-width: 520px;">
+        An imperfect circle, in the spirit of the ensō — drawn in one precise motion, left intentionally open. The node marks where the loop begins again: the continuous cycle of sensing, deciding and acting that automation brings to a business.
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid & spacing -->
+  <div data-screen-label="Grid" style="max-width: 1040px; margin: 0 auto 40px;">
+    <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 16px;">Structure</div>
+    <div class="card" style="padding: 48px 44px; display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="mono" style="font-size: 12px; color: oklch(40% 0.02 264); width: 160px;">8px base unit</div>
+        <div style="display: flex; gap: 8px;">
+          <div style="width: 8px; height: 24px; background: oklch(32% 0.09 264);"></div>
+          <div style="width: 8px; height: 24px; background: oklch(32% 0.09 264);"></div>
+          <div style="width: 8px; height: 24px; background: oklch(32% 0.09 264);"></div>
+          <div style="width: 8px; height: 24px; background: oklch(75% 0.01 90);"></div>
+          <div style="width: 8px; height: 24px; background: oklch(75% 0.01 90);"></div>
+        </div>
+      </div>
+      <div class="mono" style="font-size: 12px; line-height: 1.8; color: oklch(45% 0.02 264);">
+        Generous whitespace, thin 1px rules, no shadows or gradients. Right angles and single hairline dividers only — the discipline of a technical drawing, not a decoration.
+      </div>
+    </div>
+  </div>
+
+  <!-- Do / Don't -->
+  <div data-screen-label="Usage" style="max-width: 1040px; margin: 0 auto;">
+    <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(55% 0.02 264); margin-bottom: 16px;">Usage</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div class="card" style="padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px;">
+        <svg width="56" height="56" viewBox="0 0 200 200">
+          <g transform="rotate(-50 100 100)">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="oklch(32% 0.09 264)" stroke-width="10" stroke-dasharray="440 63" stroke-linecap="round"/>
+            <circle cx="180" cy="100" r="15" fill="oklch(32% 0.09 264)"/>
+          </g>
+        </svg>
+        <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: oklch(35% 0.09 150); text-transform: uppercase;">Correct — on paper white, single color, upright</div>
+      </div>
+      <div class="card" style="padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px;">
+        <svg width="56" height="56" viewBox="0 0 200 200" style="transform: scaleX(-1) rotate(20deg);">
+          <g transform="rotate(-50 100 100)">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="oklch(55% 0.15 30)" stroke-width="10" stroke-dasharray="440 63" stroke-linecap="round"/>
+            <circle cx="180" cy="100" r="15" fill="oklch(55% 0.15 30)"/>
+          </g>
+        </svg>
+        <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: oklch(50% 0.15 30); text-transform: uppercase;">Avoid — mirrored, recolored, rotated</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>
